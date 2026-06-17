@@ -1,0 +1,17 @@
+services:
+  ollama:
+    image: ollama/ollama:rocm
+    container_name: ollama-amd
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-data:/root/.ollama
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    environment:
+      - HSA_OVERRIDE_GFX_VERSION=10.3.0
+    restart: unless-stopped
+
+volumes:
+  ollama-data:
